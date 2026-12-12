@@ -22,7 +22,11 @@ import {
   TakeCallRequest,
   CancelCallRequest,
   ConvertToScheduledConferenceRequest,
-  CopyConferenceRecordToDriveRequest
+  CopyConferenceRecordToDriveRequest,
+  ListTranscriptsRequest,
+  GetTranscriptRequest,
+  DownloadTranscriptRequest,
+  DeleteTranscriptRequest
 } from './service-pb.cjs';
 
 import { Query } from '../utils/definitions_pb.cjs';
@@ -811,6 +815,137 @@ export default (config) =>
         request.setPath(path);
 
         this.client.copyConferenceRecordToDrive(
+          request,
+          this.metadata,
+          (error, response) => {
+            if (error) {
+              handleError(error, reject);
+            } else {
+              const code = response.getCode();
+
+              if (code == 0) {
+                resolve({
+                  code,
+                  message: response.getMessage()
+                });
+              } else {
+                reject({
+                  code: code,
+                  message: response.getMessage()
+                });
+              }
+            }
+          }
+        );
+      });
+    }
+
+    listTranscripts(query = {}) {
+      return new Promise((resolve, reject) => {
+        const request = new ListTranscriptsRequest();
+        const queryData = new Query();
+        if (query.page) queryData.setPage(query.page);
+        if (query.perPage) queryData.setPerPage(query.perPage);
+        request.setQuery(queryData);
+
+        this.client.listTranscripts(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              const pagination = response.getPagination();
+              resolve({
+                code,
+                transcripts: response.getTranscriptList().map((t) => t.toObject()),
+                pagination: pagination ? pagination.toObject() : {}
+              });
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    }
+
+    getTranscript(transcriptUuid) {
+      return new Promise((resolve, reject) => {
+        const request = new GetTranscriptRequest();
+        request.setUuid(transcriptUuid);
+
+        this.client.getTranscript(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              const data = response.toObject();
+              resolve({
+                code,
+                transcript: data.transcript,
+                speakers: data.speakersList,
+                segments: data.segmentsList
+              });
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    }
+
+    downloadTranscript(transcriptUuid, format = 'txt') {
+      return new Promise((resolve, reject) => {
+        if (format !== 'txt' && format !== 'vtt') {
+          reject({ code: 1, message: 'invalid_format' });
+          return;
+        }
+        const request = new DownloadTranscriptRequest();
+        request.setUuid(transcriptUuid);
+        request.setFormat(format);
+
+        this.client.downloadTranscript(
+          request,
+          this.metadata,
+          (error, response) => {
+            if (error) {
+              handleError(error, reject);
+            } else {
+              const code = response.getCode();
+
+              if (code == 0) {
+                resolve({
+                  code,
+                  filename: response.getFilename(),
+                  mimeType: response.getMimeType(),
+                  content: response.getContent_asU8()
+                });
+              } else {
+                reject({
+                  code: code,
+                  message: response.getMessage()
+                });
+              }
+            }
+          }
+        );
+      });
+    }
+
+    deleteTranscript(transcriptUuid) {
+      return new Promise((resolve, reject) => {
+        const request = new DeleteTranscriptRequest();
+        request.setUuid(transcriptUuid);
+
+        this.client.deleteTranscript(
           request,
           this.metadata,
           (error, response) => {
