@@ -69,7 +69,8 @@ export const CALL_ERRORS = Object.freeze({
   ALREADY_ANSWERED: 'already_answered',
   NOT_PARTICIPANT: 'not_participant',
   RATE_LIMITED: 'rate_limited',
-  JITSI_UNAVAILABLE: 'jitsi_unavailable'
+  JITSI_UNAVAILABLE: 'jitsi_unavailable',
+  BOT_NOT_IN_ROOM: 'bot_not_in_room'
 });
 
 export const isCallEventType = (type) => typeof type === 'string' && type.startsWith(`${CALL_EVENT_PREFIX}.`);
