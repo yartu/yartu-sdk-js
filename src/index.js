@@ -12,5 +12,7 @@ export {
   status_RESET_PASSWORD_NEEDED,
 } from './utils/codes';
 
+export * from './Chat/callContract';
+
 export { sanitize, sanitizeEmail } from './utils/xss-filter';
 export { handleError, toByte, getDeviceId } from './utils/helper';
