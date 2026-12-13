@@ -33,6 +33,8 @@ const response = (code = 0) => ({
   getPushGatewayUrl: () => 'https://push.example',
   getBotUserId: () => '@bot:example',
   getBotEnabled: () => true,
+  getNotifyRoute: () => 'auto',
+  getMode: () => 'chat',
   getMxid: () => '@bob:example',
   getDisplayName: () => 'Bob',
   getUnverified: () => false,
@@ -89,6 +91,7 @@ test('getChatConfig resolves with config fields', async () => {
     pushGatewayUrl: 'https://push.example',
     botUserId: '@bot:example',
     botEnabled: true,
+    notifyRoute: 'auto',
     message: 'SUCCESS'
   });
 });
@@ -453,6 +456,27 @@ test('setChatDnd sends fields and resolves', async () => {
     code: 403,
     message: 'FAIL'
   });
+});
+
+test('ackChatPush sends ids and resolves', async () => {
+  const c = make('ackChatPush', response());
+  const res = await c.ackChatPush('call-1', 'pk-1');
+  const req = c.client.ackChatPush.mock.calls[0][0];
+  expect(req.getCallId()).toBe('call-1');
+  expect(req.getPushkey()).toBe('pk-1');
+  expect(res).toEqual({ code: 0 });
+  const f = make('ackChatPush', response(403));
+  await expect(f.ackChatPush('c', 'p')).rejects.toEqual({
+    code: 403,
+    message: 'FAIL'
+  });
+});
+
+test('setChatNotifyRoute sends mode and resolves', async () => {
+  const c = make('setChatNotifyRoute', response());
+  const res = await c.setChatNotifyRoute('chat');
+  expect(c.client.setChatNotifyRoute.mock.calls[0][0].getMode()).toBe('chat');
+  expect(res).toEqual({ code: 0, mode: 'chat' });
 });
 
 test('call methods never log the jwt', async () => {

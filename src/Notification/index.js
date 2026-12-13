@@ -174,7 +174,8 @@ export default (config) =>
       auth = '',
       token = '',
       deviceId,
-      appId = 'io.yartu.suite'
+      appId = 'io.yartu.suite',
+      deviceFp = ''
     }) {
       return new Promise((resolve, reject) => {
         const request = new RegisterPushClientRequest();
@@ -185,6 +186,7 @@ export default (config) =>
         request.setToken(token);
         request.setDeviceId(deviceId || getDeviceId());
         request.setAppId(appId);
+        request.setDeviceFp(deviceFp);
 
         this.client.registerPushClient(
           request,

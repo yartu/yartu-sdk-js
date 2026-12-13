@@ -1052,5 +1052,127 @@ proto.yartu.YChatPromiseClient.prototype.setChatDnd =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.AckChatPushRequest,
+ *   !proto.yartu.AckChatPushResponse>}
+ */
+const methodDescriptor_YChat_ackChatPush = new grpc.web.MethodDescriptor(
+  '/yartu.YChat/ackChatPush',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.AckChatPushRequest,
+  proto.yartu.AckChatPushResponse,
+  /**
+   * @param {!proto.yartu.AckChatPushRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.AckChatPushResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.AckChatPushRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.AckChatPushResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.AckChatPushResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YChatClient.prototype.ackChatPush =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YChat/ackChatPush',
+      request,
+      metadata || {},
+      methodDescriptor_YChat_ackChatPush,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.AckChatPushRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.AckChatPushResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YChatPromiseClient.prototype.ackChatPush =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YChat/ackChatPush',
+      request,
+      metadata || {},
+      methodDescriptor_YChat_ackChatPush);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.SetChatNotifyRouteRequest,
+ *   !proto.yartu.SetChatNotifyRouteResponse>}
+ */
+const methodDescriptor_YChat_setChatNotifyRoute = new grpc.web.MethodDescriptor(
+  '/yartu.YChat/setChatNotifyRoute',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.SetChatNotifyRouteRequest,
+  proto.yartu.SetChatNotifyRouteResponse,
+  /**
+   * @param {!proto.yartu.SetChatNotifyRouteRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.SetChatNotifyRouteResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.SetChatNotifyRouteRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.SetChatNotifyRouteResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.SetChatNotifyRouteResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YChatClient.prototype.setChatNotifyRoute =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YChat/setChatNotifyRoute',
+      request,
+      metadata || {},
+      methodDescriptor_YChat_setChatNotifyRoute,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.SetChatNotifyRouteRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.SetChatNotifyRouteResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YChatPromiseClient.prototype.setChatNotifyRoute =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YChat/setChatNotifyRoute',
+      request,
+      metadata || {},
+      methodDescriptor_YChat_setChatNotifyRoute);
+};
+
+
 module.exports = proto.yartu;
 

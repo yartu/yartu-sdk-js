@@ -3054,7 +3054,8 @@ proto.yartu.RegisterPushClientRequest.toObject = function(includeInstance, msg) 
     auth: jspb.Message.getFieldWithDefault(msg, 4, ""),
     token: jspb.Message.getFieldWithDefault(msg, 5, ""),
     deviceId: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    appId: jspb.Message.getFieldWithDefault(msg, 7, "")
+    appId: jspb.Message.getFieldWithDefault(msg, 7, ""),
+    deviceFp: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -3118,6 +3119,10 @@ proto.yartu.RegisterPushClientRequest.deserializeBinaryFromReader = function(msg
     case 7:
       var value = /** @type {string} */ (reader.readString());
       msg.setAppId(value);
+      break;
+    case 8:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setDeviceFp(value);
       break;
     default:
       reader.skipField();
@@ -3194,6 +3199,13 @@ proto.yartu.RegisterPushClientRequest.serializeBinaryToWriter = function(message
   if (f.length > 0) {
     writer.writeString(
       7,
+      f
+    );
+  }
+  f = message.getDeviceFp();
+  if (f.length > 0) {
+    writer.writeString(
+      8,
       f
     );
   }
@@ -3323,6 +3335,24 @@ proto.yartu.RegisterPushClientRequest.prototype.getAppId = function() {
  */
 proto.yartu.RegisterPushClientRequest.prototype.setAppId = function(value) {
   return jspb.Message.setProto3StringField(this, 7, value);
+};
+
+
+/**
+ * optional string device_fp = 8;
+ * @return {string}
+ */
+proto.yartu.RegisterPushClientRequest.prototype.getDeviceFp = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 8, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yartu.RegisterPushClientRequest} returns this
+ */
+proto.yartu.RegisterPushClientRequest.prototype.setDeviceFp = function(value) {
+  return jspb.Message.setProto3StringField(this, 8, value);
 };
 
 

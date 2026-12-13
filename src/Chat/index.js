@@ -14,7 +14,9 @@ import {
   JoinChatCallRequest,
   GetChatCallRequest,
   GetActiveChatCallRequest,
-  SetChatDndRequest
+  SetChatDndRequest,
+  AckChatPushRequest,
+  SetChatNotifyRouteRequest
 } from './service-pb.cjs';
 
 import { YChatClient } from './service-grpc-web-pb.cjs';
@@ -94,6 +96,7 @@ export default (config) =>
                 pushGatewayUrl: response.getPushGatewayUrl(),
                 botUserId: response.getBotUserId(),
                 botEnabled: response.getBotEnabled(),
+                notifyRoute: response.getNotifyRoute(),
                 message: response.getMessage()
               });
             } else {
@@ -500,6 +503,25 @@ export default (config) =>
           enabled: r.getEnabled(),
           untilMs: r.getUntilMs()
         })
+      );
+    }
+
+    ackChatPush(callId, pushkey) {
+      const request = new AckChatPushRequest();
+      request.setCallId(callId);
+      request.setPushkey(pushkey);
+      return callRpc(this.client, 'ackChatPush', request, this.metadata, () => ({}));
+    }
+
+    setChatNotifyRoute(mode) {
+      const request = new SetChatNotifyRouteRequest();
+      request.setMode(mode);
+      return callRpc(
+        this.client,
+        'setChatNotifyRoute',
+        request,
+        this.metadata,
+        (r) => ({ mode: r.getMode() })
       );
     }
   };

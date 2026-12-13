@@ -32,7 +32,8 @@ test('registerPushClient sets request fields and resolves', async () => {
     endpoint: 'https://e',
     p256dh: 'p',
     auth: 'a',
-    deviceId: 'd1'
+    deviceId: 'd1',
+    deviceFp: 'f'.repeat(64)
   });
   const [req, md] = n.client.registerPushClient.mock.calls[0];
   expect(req.getKind()).toBe('webpush');
@@ -40,6 +41,7 @@ test('registerPushClient sets request fields and resolves', async () => {
   expect(req.getP256dh()).toBe('p');
   expect(req.getAuth()).toBe('a');
   expect(req.getDeviceId()).toBe('d1');
+  expect(req.getDeviceFp()).toBe('f'.repeat(64));
   expect(req.getAppId()).toBe('io.yartu.suite');
   expect(req.getToken()).toBe('');
   expect(md).toEqual({ Authentication: 'tok' });
