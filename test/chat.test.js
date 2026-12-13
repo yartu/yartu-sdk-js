@@ -13,6 +13,16 @@ globalThis.window = {
 const { default: factory } = await import('../src/Chat/index.js');
 const Chat = factory({});
 
+let overrides = '{"a":1}';
+const join = () => ({
+  getDomain: () => 'meet.example',
+  getRoom: () => 'room1',
+  getJwt: () => 'secret-jwt',
+  getExpiresAtMs: () => 123,
+  getVideo: () => true,
+  getConfigOverrides: () => overrides
+});
+
 const response = (code = 0) => ({
   getCode: () => code,
   getMessage: () => (code == 0 ? 'SUCCESS' : 'FAIL'),
@@ -29,7 +39,33 @@ const response = (code = 0) => ({
   getUuid: () => 'uuid-1',
   getAdded: () => 2,
   getToken: () => 'jwt',
-  getExpiresIn: () => 60
+  getExpiresIn: () => 60,
+  getCallId: () => 'call-1',
+  getState: () => 'ringing',
+  getNotificationType: () => 'ring',
+  getMerged: () => false,
+  getLifetimeMs: () => 30000,
+  getServerNowMs: () => 1000,
+  getEndReason: () => 'hangup',
+  getJoin: () => join(),
+  getKind: () => 'video',
+  getScope: () => 'dm',
+  getRoomId: () => '!r:example',
+  getCaller: () => ({
+    getMxid: () => '@a:example',
+    getDisplayName: () => 'Ann',
+    getAvatarMxc: () => 'mxc://x/y'
+  }),
+  getRemainingMs: () => 5000,
+  getParticipants: () => ({
+    getTotal: () => 2,
+    getAccepted: () => 1,
+    getDeclined: () => 0,
+    getSelfState: () => 'ringing'
+  }),
+  getFound: () => true,
+  getDirection: () => 'incoming',
+  getUntilMs: () => 99
 });
 
 const make = (rpc, res, err = null) => {
@@ -131,24 +167,44 @@ test('resolveChatUser rejects with code and message', async () => {
 
 test('resolveChatUser grpc error rejects through handleError', async () => {
   const c = make('resolveChatUser', null, { code: 14, message: 'down' });
-  await expect(c.resolveChatUser('b')).rejects.toEqual({ code: 14, message: 'down' });
+  await expect(c.resolveChatUser('b')).rejects.toEqual({
+    code: 14,
+    message: 'down'
+  });
 });
 
 test('resolveExternalChatUser sets address and resolves identity', async () => {
   const c = make('resolveExternalChatUser', response());
   const res = await c.resolveExternalChatUser('bob@ext.test');
-  expect(c.client.resolveExternalChatUser.mock.calls[0][0].getAddress()).toBe('bob@ext.test');
-  expect(res).toEqual({ code: 0, userId: '@u:example', displayName: 'Bob', unverified: false, message: 'SUCCESS' });
+  expect(c.client.resolveExternalChatUser.mock.calls[0][0].getAddress()).toBe(
+    'bob@ext.test'
+  );
+  expect(res).toEqual({
+    code: 0,
+    userId: '@u:example',
+    displayName: 'Bob',
+    unverified: false,
+    message: 'SUCCESS'
+  });
 });
 
 test('resolveExternalChatUser rejects with code and message', async () => {
   const c = make('resolveExternalChatUser', response(429));
-  await expect(c.resolveExternalChatUser('b@x')).rejects.toEqual({ code: 429, message: 'FAIL' });
+  await expect(c.resolveExternalChatUser('b@x')).rejects.toEqual({
+    code: 429,
+    message: 'FAIL'
+  });
 });
 
 test('resolveExternalChatUser grpc error rejects through handleError', async () => {
-  const c = make('resolveExternalChatUser', null, { code: 7, message: 'denied' });
-  await expect(c.resolveExternalChatUser('b@x')).rejects.toEqual({ code: 7, message: 'denied' });
+  const c = make('resolveExternalChatUser', null, {
+    code: 7,
+    message: 'denied'
+  });
+  await expect(c.resolveExternalChatUser('b@x')).rejects.toEqual({
+    code: 7,
+    message: 'denied'
+  });
 });
 
 test('startRoomMeeting sets room and title and resolves', async () => {
@@ -157,7 +213,12 @@ test('startRoomMeeting sets room and title and resolves', async () => {
   const req = c.client.startRoomMeeting.mock.calls[0][0];
   expect(req.getRoomId()).toBe('!r');
   expect(req.getTitle()).toBe('T');
-  expect(res).toEqual({ code: 0, uuid: 'uuid-1', added: 2, message: 'SUCCESS' });
+  expect(res).toEqual({
+    code: 0,
+    uuid: 'uuid-1',
+    added: 2,
+    message: 'SUCCESS'
+  });
 });
 
 test('startRoomMeeting rejects with code and message', async () => {
@@ -224,4 +285,184 @@ test('listExternalOrganizations grpc error rejects through handleError', async (
     code: 14,
     message: 'down'
   });
+});
+
+const joinObj = (configOverrides) => ({
+  domain: 'meet.example',
+  room: 'room1',
+  jwt: 'secret-jwt',
+  expiresAtMs: 123,
+  video: true,
+  configOverrides
+});
+
+test('startChatCall sends request fields and resolves', async () => {
+  const c = make('startChatCall', response());
+  const res = await c.startChatCall('!r:example', true, true);
+  const [req, md] = c.client.startChatCall.mock.calls[0];
+  expect(md).toEqual({ Authentication: 'tok' });
+  expect(req.getRoomId()).toBe('!r:example');
+  expect(req.getVideo()).toBe(true);
+  expect(req.getRing()).toBe(true);
+  expect(req.getDeviceId()).toBe(c.getChatDeviceId());
+  expect(res).toEqual({
+    code: 0,
+    callId: 'call-1',
+    state: 'ringing',
+    notificationType: 'ring',
+    merged: false,
+    lifetimeMs: 30000,
+    serverNowMs: 1000
+  });
+});
+
+test('startChatCall rejects with callId on callee_busy', async () => {
+  const res = { ...response(409), getMessage: () => 'callee_busy' };
+  const c = make('startChatCall', res);
+  await expect(c.startChatCall('!r', false, true, 'd')).rejects.toEqual({
+    code: 409,
+    message: 'callee_busy',
+    callId: 'call-1'
+  });
+});
+
+test('startChatCall rejects without callId on other errors', async () => {
+  const c = make('startChatCall', response(403));
+  await expect(c.startChatCall('!r', false, true)).rejects.toEqual({
+    code: 403,
+    message: 'FAIL'
+  });
+});
+
+test('startChatCall grpc error rejects through handleError', async () => {
+  const c = make('startChatCall', null, { code: 14, message: 'down' });
+  await expect(c.startChatCall('!r', false, true)).rejects.toBeDefined();
+});
+
+test('answerChatCall resolves with parsed join and custom device id', async () => {
+  overrides = '{"a":1}';
+  const c = make('answerChatCall', response());
+  const res = await c.answerChatCall('call-1', 'dev');
+  const req = c.client.answerChatCall.mock.calls[0][0];
+  expect(req.getCallId()).toBe('call-1');
+  expect(req.getDeviceId()).toBe('dev');
+  expect(res).toEqual({ code: 0, join: joinObj({ a: 1 }), serverNowMs: 1000 });
+});
+
+test('joinChatCall defaults device id and tolerates bad overrides', async () => {
+  overrides = '{bad';
+  const c = make('joinChatCall', response());
+  const res = await c.joinChatCall('call-1');
+  const req = c.client.joinChatCall.mock.calls[0][0];
+  expect(req.getDeviceId()).toBe(c.getChatDeviceId());
+  expect(res.join).toEqual(joinObj({}));
+  overrides = '{"a":1}';
+});
+
+test('joinChatCall rejects on error code', async () => {
+  const c = make('joinChatCall', response(404));
+  await expect(c.joinChatCall('x')).rejects.toEqual({
+    code: 404,
+    message: 'FAIL'
+  });
+});
+
+test('answerChatCall grpc error rejects through handleError', async () => {
+  const c = make('answerChatCall', null, { code: 14, message: 'down' });
+  await expect(c.answerChatCall('x')).rejects.toBeDefined();
+});
+
+test('declineChatCall resolves and rejects', async () => {
+  const c = make('declineChatCall', response());
+  expect(await c.declineChatCall('call-1')).toEqual({ code: 0 });
+  const req = c.client.declineChatCall.mock.calls[0][0];
+  expect(req.getDeviceId()).toBe(c.getChatDeviceId());
+  const f = make('declineChatCall', response(409));
+  await expect(f.declineChatCall('call-1')).rejects.toEqual({
+    code: 409,
+    message: 'FAIL'
+  });
+});
+
+test('endChatCall resolves with end reason and rejects', async () => {
+  const c = make('endChatCall', response());
+  expect(await c.endChatCall('call-1')).toEqual({
+    code: 0,
+    endReason: 'hangup'
+  });
+  expect(c.client.endChatCall.mock.calls[0][0].getCallId()).toBe('call-1');
+  const f = make('endChatCall', response(403));
+  await expect(f.endChatCall('call-1')).rejects.toEqual({
+    code: 403,
+    message: 'FAIL'
+  });
+});
+
+test('getChatCall maps nested caller and participants', async () => {
+  const c = make('getChatCall', response());
+  const res = await c.getChatCall('call-1');
+  expect(res).toEqual({
+    code: 0,
+    state: 'ringing',
+    kind: 'video',
+    scope: 'dm',
+    roomId: '!r:example',
+    caller: { mxid: '@a:example', displayName: 'Ann', avatarMxc: 'mxc://x/y' },
+    endReason: 'hangup',
+    remainingMs: 5000,
+    serverNowMs: 1000,
+    participants: {
+      total: 2,
+      accepted: 1,
+      declined: 0,
+      selfState: 'ringing'
+    }
+  });
+  const f = make('getChatCall', response(404));
+  await expect(f.getChatCall('x')).rejects.toEqual({
+    code: 404,
+    message: 'FAIL'
+  });
+});
+
+test('getActiveChatCall resolves active call fields', async () => {
+  const c = make('getActiveChatCall', response());
+  expect(await c.getActiveChatCall()).toEqual({
+    code: 0,
+    found: true,
+    callId: 'call-1',
+    state: 'ringing',
+    direction: 'incoming',
+    kind: 'video',
+    scope: 'dm',
+    roomId: '!r:example',
+    remainingMs: 5000,
+    serverNowMs: 1000
+  });
+});
+
+test('setChatDnd sends fields and resolves', async () => {
+  const c = make('setChatDnd', response());
+  const res = await c.setChatDnd(true);
+  const req = c.client.setChatDnd.mock.calls[0][0];
+  expect(req.getEnabled()).toBe(true);
+  expect(req.getUntilMs()).toBe(0);
+  expect(res).toEqual({ code: 0, enabled: true, untilMs: 99 });
+  const f = make('setChatDnd', response(403));
+  await expect(f.setChatDnd(true, 5)).rejects.toEqual({
+    code: 403,
+    message: 'FAIL'
+  });
+});
+
+test('call methods never log the jwt', async () => {
+  const spies = ['log', 'info', 'warn', 'error', 'debug'].map((k) =>
+    jest.spyOn(console, k).mockImplementation(() => {})
+  );
+  const c = make('joinChatCall', response());
+  await c.joinChatCall('call-1');
+  for (const s of spies) {
+    expect(JSON.stringify(s.mock.calls)).not.toContain('secret-jwt');
+    s.mockRestore();
+  }
 });

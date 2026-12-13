@@ -6,11 +6,56 @@ import {
   ResolveChatUserRequest,
   StartRoomMeetingRequest,
   ListExternalOrganizationsRequest,
-  ResolveExternalChatUserRequest
+  ResolveExternalChatUserRequest,
+  StartChatCallRequest,
+  AnswerChatCallRequest,
+  DeclineChatCallRequest,
+  EndChatCallRequest,
+  JoinChatCallRequest,
+  GetChatCallRequest,
+  GetActiveChatCallRequest,
+  SetChatDndRequest
 } from './service-pb.cjs';
 
 import { YChatClient } from './service-grpc-web-pb.cjs';
 import { handleError, getDeviceId } from '../utils/helper';
+
+const parseJoin = (join) => {
+  if (!join) return null;
+  let configOverrides = {};
+  try {
+    const parsed = JSON.parse(join.getConfigOverrides() || '{}');
+    if (parsed && typeof parsed === 'object') configOverrides = parsed;
+  } catch (e) {
+    configOverrides = {};
+  }
+  return {
+    domain: join.getDomain(),
+    room: join.getRoom(),
+    jwt: join.getJwt(),
+    expiresAtMs: join.getExpiresAtMs(),
+    video: join.getVideo(),
+    configOverrides
+  };
+};
+
+const callRpc = (client, rpc, request, metadata, map, onFail) =>
+  new Promise((resolve, reject) => {
+    client[rpc](request, metadata, (error, response) => {
+      if (error) {
+        handleError(error, reject);
+      } else {
+        const code = response.getCode();
+        if (code == 0) {
+          resolve({ code: 0, ...map(response) });
+        } else {
+          const failure = { code: code, message: response.getMessage() };
+          if (onFail) onFail(response, failure);
+          reject(failure);
+        }
+      }
+    });
+  });
 
 export default (config) =>
   class Chat {
@@ -296,5 +341,165 @@ export default (config) =>
           }
         );
       });
+    }
+
+    startChatCall(roomId, video, ring, deviceId = this.getChatDeviceId()) {
+      const request = new StartChatCallRequest();
+      request.setRoomId(roomId);
+      request.setVideo(video);
+      request.setRing(ring);
+      request.setDeviceId(deviceId);
+      return callRpc(
+        this.client,
+        'startChatCall',
+        request,
+        this.metadata,
+        (r) => ({
+          callId: r.getCallId(),
+          state: r.getState(),
+          notificationType: r.getNotificationType(),
+          merged: r.getMerged(),
+          lifetimeMs: r.getLifetimeMs(),
+          serverNowMs: r.getServerNowMs()
+        }),
+        (r, failure) => {
+          if (failure.message === 'callee_busy') failure.callId = r.getCallId();
+        }
+      );
+    }
+
+    answerChatCall(callId, deviceId = this.getChatDeviceId()) {
+      const request = new AnswerChatCallRequest();
+      request.setCallId(callId);
+      request.setDeviceId(deviceId);
+      return callRpc(
+        this.client,
+        'answerChatCall',
+        request,
+        this.metadata,
+        (r) => ({
+          join: parseJoin(r.getJoin()),
+          serverNowMs: r.getServerNowMs()
+        })
+      );
+    }
+
+    declineChatCall(callId, deviceId = this.getChatDeviceId()) {
+      const request = new DeclineChatCallRequest();
+      request.setCallId(callId);
+      request.setDeviceId(deviceId);
+      return callRpc(
+        this.client,
+        'declineChatCall',
+        request,
+        this.metadata,
+        () => ({})
+      );
+    }
+
+    endChatCall(callId) {
+      const request = new EndChatCallRequest();
+      request.setCallId(callId);
+      return callRpc(
+        this.client,
+        'endChatCall',
+        request,
+        this.metadata,
+        (r) => ({
+          endReason: r.getEndReason()
+        })
+      );
+    }
+
+    joinChatCall(callId, deviceId = this.getChatDeviceId()) {
+      const request = new JoinChatCallRequest();
+      request.setCallId(callId);
+      request.setDeviceId(deviceId);
+      return callRpc(
+        this.client,
+        'joinChatCall',
+        request,
+        this.metadata,
+        (r) => ({
+          join: parseJoin(r.getJoin()),
+          serverNowMs: r.getServerNowMs()
+        })
+      );
+    }
+
+    getChatCall(callId) {
+      const request = new GetChatCallRequest();
+      request.setCallId(callId);
+      return callRpc(
+        this.client,
+        'getChatCall',
+        request,
+        this.metadata,
+        (r) => {
+          const caller = r.getCaller();
+          const participants = r.getParticipants();
+          return {
+            state: r.getState(),
+            kind: r.getKind(),
+            scope: r.getScope(),
+            roomId: r.getRoomId(),
+            caller: caller
+              ? {
+                  mxid: caller.getMxid(),
+                  displayName: caller.getDisplayName(),
+                  avatarMxc: caller.getAvatarMxc()
+                }
+              : null,
+            endReason: r.getEndReason(),
+            remainingMs: r.getRemainingMs(),
+            serverNowMs: r.getServerNowMs(),
+            participants: participants
+              ? {
+                  total: participants.getTotal(),
+                  accepted: participants.getAccepted(),
+                  declined: participants.getDeclined(),
+                  selfState: participants.getSelfState()
+                }
+              : null
+          };
+        }
+      );
+    }
+
+    getActiveChatCall() {
+      const request = new GetActiveChatCallRequest();
+      return callRpc(
+        this.client,
+        'getActiveChatCall',
+        request,
+        this.metadata,
+        (r) => ({
+          found: r.getFound(),
+          callId: r.getCallId(),
+          state: r.getState(),
+          direction: r.getDirection(),
+          kind: r.getKind(),
+          scope: r.getScope(),
+          roomId: r.getRoomId(),
+          remainingMs: r.getRemainingMs(),
+          serverNowMs: r.getServerNowMs()
+        })
+      );
+    }
+
+    setChatDnd(enabled, untilMs = 0) {
+      const request = new SetChatDndRequest();
+      request.setEnabled(enabled);
+      request.setUntilMs(untilMs);
+      return callRpc(
+        this.client,
+        'setChatDnd',
+        request,
+        this.metadata,
+        (r) => ({
+          enabled: r.getEnabled(),
+          untilMs: r.getUntilMs()
+        })
+      );
     }
   };
