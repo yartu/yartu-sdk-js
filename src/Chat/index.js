@@ -97,6 +97,8 @@ export default (config) =>
                 botUserId: response.getBotUserId(),
                 botEnabled: response.getBotEnabled(),
                 notifyRoute: response.getNotifyRoute(),
+                callsEnabled: response.getCallsEnabled(),
+                callRingMax: response.getCallRingMax(),
                 message: response.getMessage()
               });
             } else {
