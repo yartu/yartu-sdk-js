@@ -34,6 +34,8 @@ const response = (code = 0) => ({
   getBotUserId: () => '@bot:example',
   getBotEnabled: () => true,
   getNotifyRoute: () => 'auto',
+  getCallsEnabled: () => true,
+  getCallRingMax: () => 8,
   getMode: () => 'chat',
   getMxid: () => '@bob:example',
   getDisplayName: () => 'Bob',
@@ -92,6 +94,8 @@ test('getChatConfig resolves with config fields', async () => {
     botUserId: '@bot:example',
     botEnabled: true,
     notifyRoute: 'auto',
+    callsEnabled: true,
+    callRingMax: 8,
     message: 'SUCCESS'
   });
 });
