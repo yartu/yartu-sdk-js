@@ -36,6 +36,7 @@ const response = (code = 0) => ({
   getNotifyRoute: () => 'auto',
   getCallsEnabled: () => true,
   getCallRingMax: () => 8,
+  getPresenceEnabled: () => true,
   getMode: () => 'chat',
   getMxid: () => '@bob:example',
   getDisplayName: () => 'Bob',
@@ -96,6 +97,7 @@ test('getChatConfig resolves with config fields', async () => {
     notifyRoute: 'auto',
     callsEnabled: true,
     callRingMax: 8,
+    presenceEnabled: true,
     message: 'SUCCESS'
   });
 });
