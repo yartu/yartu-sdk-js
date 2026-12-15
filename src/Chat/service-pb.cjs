@@ -1047,7 +1047,8 @@ proto.yartu.GetChatConfigResponse.toObject = function(includeInstance, msg) {
     botEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
     notifyRoute: jspb.Message.getFieldWithDefault(msg, 10, ""),
     callsEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
-    callRingMax: jspb.Message.getFieldWithDefault(msg, 12, 0)
+    callRingMax: jspb.Message.getFieldWithDefault(msg, 12, 0),
+    presenceEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
   };
 
   if (includeInstance) {
@@ -1131,6 +1132,10 @@ proto.yartu.GetChatConfigResponse.deserializeBinaryFromReader = function(msg, re
     case 12:
       var value = /** @type {number} */ (reader.readInt32());
       msg.setCallRingMax(value);
+      break;
+    case 13:
+      var value = /** @type {boolean} */ (reader.readBool());
+      msg.setPresenceEnabled(value);
       break;
     default:
       reader.skipField();
@@ -1242,6 +1247,13 @@ proto.yartu.GetChatConfigResponse.serializeBinaryToWriter = function(message, wr
   if (f !== 0) {
     writer.writeInt32(
       12,
+      f
+    );
+  }
+  f = message.getPresenceEnabled();
+  if (f) {
+    writer.writeBool(
+      13,
       f
     );
   }
@@ -1479,6 +1491,24 @@ proto.yartu.GetChatConfigResponse.prototype.getCallRingMax = function() {
  */
 proto.yartu.GetChatConfigResponse.prototype.setCallRingMax = function(value) {
   return jspb.Message.setProto3IntField(this, 12, value);
+};
+
+
+/**
+ * optional bool presence_enabled = 13;
+ * @return {boolean}
+ */
+proto.yartu.GetChatConfigResponse.prototype.getPresenceEnabled = function() {
+  return /** @type {boolean} */ (jspb.Message.getBooleanFieldWithDefault(this, 13, false));
+};
+
+
+/**
+ * @param {boolean} value
+ * @return {!proto.yartu.GetChatConfigResponse} returns this
+ */
+proto.yartu.GetChatConfigResponse.prototype.setPresenceEnabled = function(value) {
+  return jspb.Message.setProto3BooleanField(this, 13, value);
 };
 
 
