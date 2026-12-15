@@ -473,22 +473,22 @@ proto.yartu.Notification.prototype.toObject = function(opt_includeInstance) {
  */
 proto.yartu.Notification.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    user: (f = msg.getUser()) && common_grpc_definitions_pb.UserBasic.toObject(includeInstance, f),
-    fromUser: (f = msg.getFromUser()) && common_grpc_definitions_pb.UserBasic.toObject(includeInstance, f),
-    app: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    title: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    content: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    href: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    notificationType: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    createdAt: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    modelId: jspb.Message.getFieldWithDefault(msg, 11, ""),
-    canceledAt: jspb.Message.getFieldWithDefault(msg, 12, ""),
-    isCritical: jspb.Message.getBooleanFieldWithDefault(msg, 13, false),
-    isRead: jspb.Message.getBooleanFieldWithDefault(msg, 14, false),
-    isDelivered: jspb.Message.getBooleanFieldWithDefault(msg, 15, false),
-    meta: (f = msg.getMeta()) && common_grpc_definitions_pb.JSON.toObject(includeInstance, f)
+id: jspb.Message.getFieldWithDefault(msg, 1, 0),
+uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+user: (f = msg.getUser()) && common_grpc_definitions_pb.UserBasic.toObject(includeInstance, f),
+fromUser: (f = msg.getFromUser()) && common_grpc_definitions_pb.UserBasic.toObject(includeInstance, f),
+app: jspb.Message.getFieldWithDefault(msg, 5, ""),
+title: jspb.Message.getFieldWithDefault(msg, 6, ""),
+content: jspb.Message.getFieldWithDefault(msg, 7, ""),
+href: jspb.Message.getFieldWithDefault(msg, 8, ""),
+notificationType: jspb.Message.getFieldWithDefault(msg, 9, ""),
+createdAt: jspb.Message.getFieldWithDefault(msg, 10, ""),
+modelId: jspb.Message.getFieldWithDefault(msg, 11, ""),
+canceledAt: (f = jspb.Message.getField(msg, 12)) == null ? undefined : f,
+isCritical: (f = jspb.Message.getBooleanField(msg, 13)) == null ? undefined : f,
+isRead: (f = jspb.Message.getBooleanField(msg, 14)) == null ? undefined : f,
+isDelivered: (f = jspb.Message.getBooleanField(msg, 15)) == null ? undefined : f,
+meta: (f = msg.getMeta()) && common_grpc_definitions_pb.JSON.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -1296,10 +1296,10 @@ proto.yartu.ListNotificationResponse.prototype.toObject = function(opt_includeIn
  */
 proto.yartu.ListNotificationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    notificationList: jspb.Message.toObjectList(msg.getNotificationList(),
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+notificationList: jspb.Message.toObjectList(msg.getNotificationList(),
     proto.yartu.Notification.toObject, includeInstance),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -1527,10 +1527,10 @@ proto.yartu.UpsertNotificationRequest.prototype.toObject = function(opt_includeI
  */
 proto.yartu.UpsertNotificationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    id: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    isDelivered: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    isRead: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
+id: jspb.Message.getFieldWithDefault(msg, 1, 0),
+uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+isDelivered: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+isRead: jspb.Message.getBooleanFieldWithDefault(msg, 4, false)
   };
 
   if (includeInstance) {
@@ -1747,9 +1747,9 @@ proto.yartu.UpsertNotificationResponse.prototype.toObject = function(opt_include
  */
 proto.yartu.UpsertNotificationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    notification: (f = msg.getNotification()) && proto.yartu.Notification.toObject(includeInstance, f),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+notification: (f = msg.getNotification()) && proto.yartu.Notification.toObject(includeInstance, f),
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -1983,7 +1983,7 @@ proto.yartu.ReadNotificationRequest.prototype.toObject = function(opt_includeIns
  */
 proto.yartu.ReadNotificationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    uuidList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+uuidList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2132,8 +2132,8 @@ proto.yartu.ReadNotificationResponse.prototype.toObject = function(opt_includeIn
  */
 proto.yartu.ReadNotificationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2317,7 +2317,7 @@ proto.yartu.DeleteNotificationRequest.prototype.toObject = function(opt_includeI
  */
 proto.yartu.DeleteNotificationRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    uuidList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
+uuidList: (f = jspb.Message.getRepeatedField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2466,8 +2466,8 @@ proto.yartu.DeleteNotificationResponse.prototype.toObject = function(opt_include
  */
 proto.yartu.DeleteNotificationResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3048,14 +3048,14 @@ proto.yartu.RegisterPushClientRequest.prototype.toObject = function(opt_includeI
  */
 proto.yartu.RegisterPushClientRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    kind: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    endpoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    p256dh: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    auth: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    token: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    appId: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    deviceFp: jspb.Message.getFieldWithDefault(msg, 8, "")
+kind: jspb.Message.getFieldWithDefault(msg, 1, ""),
+endpoint: jspb.Message.getFieldWithDefault(msg, 2, ""),
+p256dh: jspb.Message.getFieldWithDefault(msg, 3, ""),
+auth: jspb.Message.getFieldWithDefault(msg, 4, ""),
+token: jspb.Message.getFieldWithDefault(msg, 5, ""),
+deviceId: jspb.Message.getFieldWithDefault(msg, 6, ""),
+appId: jspb.Message.getFieldWithDefault(msg, 7, ""),
+deviceFp: jspb.Message.getFieldWithDefault(msg, 8, "")
   };
 
   if (includeInstance) {
@@ -3388,9 +3388,9 @@ proto.yartu.RegisterPushClientResponse.prototype.toObject = function(opt_include
  */
 proto.yartu.RegisterPushClientResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    pushkey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+pushkey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3596,8 +3596,8 @@ proto.yartu.UnregisterPushClientRequest.prototype.toObject = function(opt_includ
  */
 proto.yartu.UnregisterPushClientRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    pushkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
+pushkey: jspb.Message.getFieldWithDefault(msg, 1, ""),
+deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -3756,8 +3756,8 @@ proto.yartu.UnregisterPushClientResponse.prototype.toObject = function(opt_inclu
  */
 proto.yartu.UnregisterPushClientResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -4035,10 +4035,10 @@ proto.yartu.GetPushConfigResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.yartu.GetPushConfigResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    vapidPublicKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    message: jspb.Message.getFieldWithDefault(msg, 4, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+vapidPublicKey: jspb.Message.getFieldWithDefault(msg, 2, ""),
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+message: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
   };
 
   if (includeInstance) {

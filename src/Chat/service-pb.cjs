@@ -1036,19 +1036,19 @@ proto.yartu.GetChatConfigResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.yartu.GetChatConfigResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    homeserverUrl: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    serverName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    userId: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    pushGatewayUrl: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    message: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    botUserId: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    botEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
-    notifyRoute: jspb.Message.getFieldWithDefault(msg, 10, ""),
-    callsEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
-    callRingMax: jspb.Message.getFieldWithDefault(msg, 12, 0),
-    presenceEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+homeserverUrl: jspb.Message.getFieldWithDefault(msg, 2, ""),
+serverName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+userId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+pushGatewayUrl: jspb.Message.getFieldWithDefault(msg, 5, ""),
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+message: (f = jspb.Message.getField(msg, 7)) == null ? undefined : f,
+botUserId: jspb.Message.getFieldWithDefault(msg, 8, ""),
+botEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 9, false),
+notifyRoute: jspb.Message.getFieldWithDefault(msg, 10, ""),
+callsEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 11, false),
+callRingMax: jspb.Message.getFieldWithDefault(msg, 12, 0),
+presenceEnabled: jspb.Message.getBooleanFieldWithDefault(msg, 13, false)
   };
 
   if (includeInstance) {
@@ -1645,10 +1645,10 @@ proto.yartu.GetChatLoginTokenResponse.prototype.toObject = function(opt_includeI
  */
 proto.yartu.GetChatLoginTokenResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    token: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    expiresIn: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 4, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+token: jspb.Message.getFieldWithDefault(msg, 2, ""),
+expiresIn: jspb.Message.getFieldWithDefault(msg, 3, 0),
+message: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -1883,10 +1883,10 @@ proto.yartu.SaveChatMediaToDriveRequest.prototype.toObject = function(opt_includ
  */
 proto.yartu.SaveChatMediaToDriveRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    mxcUri: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    repoId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    path: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    roomId: jspb.Message.getFieldWithDefault(msg, 4, "")
+mxcUri: jspb.Message.getFieldWithDefault(msg, 1, ""),
+repoId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+path: jspb.Message.getFieldWithDefault(msg, 3, ""),
+roomId: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -2103,9 +2103,9 @@ proto.yartu.SaveChatMediaToDriveResponse.prototype.toObject = function(opt_inclu
  */
 proto.yartu.SaveChatMediaToDriveResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2311,9 +2311,9 @@ proto.yartu.GrantRoomReadAccessRequest.prototype.toObject = function(opt_include
  */
 proto.yartu.GrantRoomReadAccessRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    repoId: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    path: jspb.Message.getFieldWithDefault(msg, 3, "")
+roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+repoId: jspb.Message.getFieldWithDefault(msg, 2, ""),
+path: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -2501,9 +2501,9 @@ proto.yartu.GrantRoomReadAccessResponse.prototype.toObject = function(opt_includ
  */
 proto.yartu.GrantRoomReadAccessResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    granted: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+granted: jspb.Message.getFieldWithDefault(msg, 2, 0),
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -2709,7 +2709,7 @@ proto.yartu.ResolveChatUserRequest.prototype.toObject = function(opt_includeInst
  */
 proto.yartu.ResolveChatUserRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    username: jspb.Message.getFieldWithDefault(msg, 1, "")
+username: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -2839,9 +2839,9 @@ proto.yartu.ResolveChatUserResponse.prototype.toObject = function(opt_includeIns
  */
 proto.yartu.ResolveChatUserResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    mxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    message: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+mxid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+message: (f = jspb.Message.getField(msg, 3)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3047,8 +3047,8 @@ proto.yartu.StartRoomMeetingRequest.prototype.toObject = function(opt_includeIns
  */
 proto.yartu.StartRoomMeetingRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    title: jspb.Message.getFieldWithDefault(msg, 2, "")
+roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+title: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -3207,10 +3207,10 @@ proto.yartu.StartRoomMeetingResponse.prototype.toObject = function(opt_includeIn
  */
 proto.yartu.StartRoomMeetingResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    added: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 4, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+uuid: jspb.Message.getFieldWithDefault(msg, 2, ""),
+added: jspb.Message.getFieldWithDefault(msg, 3, 0),
+message: (f = jspb.Message.getField(msg, 4)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -3546,11 +3546,11 @@ proto.yartu.ExternalOrganization.prototype.toObject = function(opt_includeInstan
  */
 proto.yartu.ExternalOrganization.toObject = function(includeInstance, msg) {
   var f, obj = {
-    serverName: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    name: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    domain: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    status: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    allowed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+serverName: jspb.Message.getFieldWithDefault(msg, 1, ""),
+name: jspb.Message.getFieldWithDefault(msg, 2, ""),
+domain: jspb.Message.getFieldWithDefault(msg, 3, ""),
+status: jspb.Message.getFieldWithDefault(msg, 4, ""),
+allowed: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -3803,13 +3803,13 @@ proto.yartu.ListExternalOrganizationsResponse.prototype.toObject = function(opt_
  */
 proto.yartu.ListExternalOrganizationsResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    serverName: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    contact: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    realmMode: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    allowlistList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
-    organizationsList: jspb.Message.toObjectList(msg.getOrganizationsList(),
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+serverName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+contact: jspb.Message.getFieldWithDefault(msg, 4, ""),
+realmMode: jspb.Message.getFieldWithDefault(msg, 5, ""),
+allowlistList: (f = jspb.Message.getRepeatedField(msg, 6)) == null ? undefined : f,
+organizationsList: jspb.Message.toObjectList(msg.getOrganizationsList(),
     proto.yartu.ExternalOrganization.toObject, includeInstance)
   };
 
@@ -4173,7 +4173,7 @@ proto.yartu.ResolveExternalChatUserRequest.prototype.toObject = function(opt_inc
  */
 proto.yartu.ResolveExternalChatUserRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    address: jspb.Message.getFieldWithDefault(msg, 1, "")
+address: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -4303,11 +4303,11 @@ proto.yartu.ResolveExternalChatUserResponse.prototype.toObject = function(opt_in
  */
 proto.yartu.ResolveExternalChatUserResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    userId: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    displayName: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    unverified: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+userId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+displayName: jspb.Message.getFieldWithDefault(msg, 4, ""),
+unverified: jspb.Message.getBooleanFieldWithDefault(msg, 5, false)
   };
 
   if (includeInstance) {
@@ -4571,12 +4571,12 @@ proto.yartu.ChatCallJoin.prototype.toObject = function(opt_includeInstance) {
  */
 proto.yartu.ChatCallJoin.toObject = function(includeInstance, msg) {
   var f, obj = {
-    domain: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    room: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    jwt: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    expiresAtMs: jspb.Message.getFieldWithDefault(msg, 4, 0),
-    video: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
-    configOverrides: jspb.Message.getFieldWithDefault(msg, 6, "")
+domain: jspb.Message.getFieldWithDefault(msg, 1, ""),
+room: jspb.Message.getFieldWithDefault(msg, 2, ""),
+jwt: jspb.Message.getFieldWithDefault(msg, 3, ""),
+expiresAtMs: jspb.Message.getFieldWithDefault(msg, 4, 0),
+video: jspb.Message.getBooleanFieldWithDefault(msg, 5, false),
+configOverrides: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -4851,10 +4851,10 @@ proto.yartu.StartChatCallRequest.prototype.toObject = function(opt_includeInstan
  */
 proto.yartu.StartChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    video: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
-    ring: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 4, "")
+roomId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+video: jspb.Message.getBooleanFieldWithDefault(msg, 2, false),
+ring: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+deviceId: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -5071,14 +5071,14 @@ proto.yartu.StartChatCallResponse.prototype.toObject = function(opt_includeInsta
  */
 proto.yartu.StartChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    callId: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    state: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    notificationType: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    merged: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
-    lifetimeMs: jspb.Message.getFieldWithDefault(msg, 7, 0),
-    serverNowMs: jspb.Message.getFieldWithDefault(msg, 8, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+callId: jspb.Message.getFieldWithDefault(msg, 3, ""),
+state: jspb.Message.getFieldWithDefault(msg, 4, ""),
+notificationType: jspb.Message.getFieldWithDefault(msg, 5, ""),
+merged: jspb.Message.getBooleanFieldWithDefault(msg, 6, false),
+lifetimeMs: jspb.Message.getFieldWithDefault(msg, 7, 0),
+serverNowMs: jspb.Message.getFieldWithDefault(msg, 8, 0)
   };
 
   if (includeInstance) {
@@ -5429,8 +5429,8 @@ proto.yartu.AnswerChatCallRequest.prototype.toObject = function(opt_includeInsta
  */
 proto.yartu.AnswerChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -5589,10 +5589,10 @@ proto.yartu.AnswerChatCallResponse.prototype.toObject = function(opt_includeInst
  */
 proto.yartu.AnswerChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    join: (f = msg.getJoin()) && proto.yartu.ChatCallJoin.toObject(includeInstance, f),
-    serverNowMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+join: (f = msg.getJoin()) && proto.yartu.ChatCallJoin.toObject(includeInstance, f),
+serverNowMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -5848,8 +5848,8 @@ proto.yartu.DeclineChatCallRequest.prototype.toObject = function(opt_includeInst
  */
 proto.yartu.DeclineChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -6008,8 +6008,8 @@ proto.yartu.DeclineChatCallResponse.prototype.toObject = function(opt_includeIns
  */
 proto.yartu.DeclineChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -6186,7 +6186,7 @@ proto.yartu.EndChatCallRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.yartu.EndChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -6316,9 +6316,9 @@ proto.yartu.EndChatCallResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.yartu.EndChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    endReason: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+endReason: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -6524,8 +6524,8 @@ proto.yartu.JoinChatCallRequest.prototype.toObject = function(opt_includeInstanc
  */
 proto.yartu.JoinChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+deviceId: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -6684,10 +6684,10 @@ proto.yartu.JoinChatCallResponse.prototype.toObject = function(opt_includeInstan
  */
 proto.yartu.JoinChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    join: (f = msg.getJoin()) && proto.yartu.ChatCallJoin.toObject(includeInstance, f),
-    serverNowMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+join: (f = msg.getJoin()) && proto.yartu.ChatCallJoin.toObject(includeInstance, f),
+serverNowMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -6943,9 +6943,9 @@ proto.yartu.ChatCallCaller.prototype.toObject = function(opt_includeInstance) {
  */
 proto.yartu.ChatCallCaller.toObject = function(includeInstance, msg) {
   var f, obj = {
-    mxid: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    displayName: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    avatarMxc: jspb.Message.getFieldWithDefault(msg, 3, "")
+mxid: jspb.Message.getFieldWithDefault(msg, 1, ""),
+displayName: jspb.Message.getFieldWithDefault(msg, 2, ""),
+avatarMxc: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
@@ -7133,10 +7133,10 @@ proto.yartu.ChatCallParticipants.prototype.toObject = function(opt_includeInstan
  */
 proto.yartu.ChatCallParticipants.toObject = function(includeInstance, msg) {
   var f, obj = {
-    total: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    accepted: jspb.Message.getFieldWithDefault(msg, 2, 0),
-    declined: jspb.Message.getFieldWithDefault(msg, 3, 0),
-    selfState: jspb.Message.getFieldWithDefault(msg, 4, "")
+total: jspb.Message.getFieldWithDefault(msg, 1, 0),
+accepted: jspb.Message.getFieldWithDefault(msg, 2, 0),
+declined: jspb.Message.getFieldWithDefault(msg, 3, 0),
+selfState: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -7353,7 +7353,7 @@ proto.yartu.GetChatCallRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.yartu.GetChatCallRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -7483,17 +7483,17 @@ proto.yartu.GetChatCallResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.yartu.GetChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    state: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    kind: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    scope: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    roomId: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    caller: (f = msg.getCaller()) && proto.yartu.ChatCallCaller.toObject(includeInstance, f),
-    endReason: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    remainingMs: jspb.Message.getFieldWithDefault(msg, 9, 0),
-    serverNowMs: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    participants: (f = msg.getParticipants()) && proto.yartu.ChatCallParticipants.toObject(includeInstance, f)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+state: jspb.Message.getFieldWithDefault(msg, 3, ""),
+kind: jspb.Message.getFieldWithDefault(msg, 4, ""),
+scope: jspb.Message.getFieldWithDefault(msg, 5, ""),
+roomId: jspb.Message.getFieldWithDefault(msg, 6, ""),
+caller: (f = msg.getCaller()) && proto.yartu.ChatCallCaller.toObject(includeInstance, f),
+endReason: jspb.Message.getFieldWithDefault(msg, 8, ""),
+remainingMs: jspb.Message.getFieldWithDefault(msg, 9, 0),
+serverNowMs: jspb.Message.getFieldWithDefault(msg, 10, 0),
+participants: (f = msg.getParticipants()) && proto.yartu.ChatCallParticipants.toObject(includeInstance, f)
   };
 
   if (includeInstance) {
@@ -8074,17 +8074,17 @@ proto.yartu.GetActiveChatCallResponse.prototype.toObject = function(opt_includeI
  */
 proto.yartu.GetActiveChatCallResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    found: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    callId: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    state: jspb.Message.getFieldWithDefault(msg, 5, ""),
-    direction: jspb.Message.getFieldWithDefault(msg, 6, ""),
-    kind: jspb.Message.getFieldWithDefault(msg, 7, ""),
-    scope: jspb.Message.getFieldWithDefault(msg, 8, ""),
-    roomId: jspb.Message.getFieldWithDefault(msg, 9, ""),
-    remainingMs: jspb.Message.getFieldWithDefault(msg, 10, 0),
-    serverNowMs: jspb.Message.getFieldWithDefault(msg, 11, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+found: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+callId: jspb.Message.getFieldWithDefault(msg, 4, ""),
+state: jspb.Message.getFieldWithDefault(msg, 5, ""),
+direction: jspb.Message.getFieldWithDefault(msg, 6, ""),
+kind: jspb.Message.getFieldWithDefault(msg, 7, ""),
+scope: jspb.Message.getFieldWithDefault(msg, 8, ""),
+roomId: jspb.Message.getFieldWithDefault(msg, 9, ""),
+remainingMs: jspb.Message.getFieldWithDefault(msg, 10, 0),
+serverNowMs: jspb.Message.getFieldWithDefault(msg, 11, 0)
   };
 
   if (includeInstance) {
@@ -8522,8 +8522,8 @@ proto.yartu.SetChatDndRequest.prototype.toObject = function(opt_includeInstance)
  */
 proto.yartu.SetChatDndRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
-    untilMs: jspb.Message.getFieldWithDefault(msg, 2, 0)
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 1, false),
+untilMs: jspb.Message.getFieldWithDefault(msg, 2, 0)
   };
 
   if (includeInstance) {
@@ -8682,10 +8682,10 @@ proto.yartu.SetChatDndResponse.prototype.toObject = function(opt_includeInstance
  */
 proto.yartu.SetChatDndResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    enabled: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
-    untilMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+enabled: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
+untilMs: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -8920,8 +8920,8 @@ proto.yartu.AckChatPushRequest.prototype.toObject = function(opt_includeInstance
  */
 proto.yartu.AckChatPushRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
-    pushkey: jspb.Message.getFieldWithDefault(msg, 2, "")
+callId: jspb.Message.getFieldWithDefault(msg, 1, ""),
+pushkey: jspb.Message.getFieldWithDefault(msg, 2, "")
   };
 
   if (includeInstance) {
@@ -9080,8 +9080,8 @@ proto.yartu.AckChatPushResponse.prototype.toObject = function(opt_includeInstanc
  */
 proto.yartu.AckChatPushResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f
   };
 
   if (includeInstance) {
@@ -9258,7 +9258,7 @@ proto.yartu.SetChatNotifyRouteRequest.prototype.toObject = function(opt_includeI
  */
 proto.yartu.SetChatNotifyRouteRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
-    mode: jspb.Message.getFieldWithDefault(msg, 1, "")
+mode: jspb.Message.getFieldWithDefault(msg, 1, "")
   };
 
   if (includeInstance) {
@@ -9388,9 +9388,9 @@ proto.yartu.SetChatNotifyRouteResponse.prototype.toObject = function(opt_include
  */
 proto.yartu.SetChatNotifyRouteResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-    code: jspb.Message.getFieldWithDefault(msg, 1, 0),
-    message: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    mode: jspb.Message.getFieldWithDefault(msg, 3, "")
+code: jspb.Message.getFieldWithDefault(msg, 1, 0),
+message: (f = jspb.Message.getField(msg, 2)) == null ? undefined : f,
+mode: jspb.Message.getFieldWithDefault(msg, 3, "")
   };
 
   if (includeInstance) {
