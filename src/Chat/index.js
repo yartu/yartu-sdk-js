@@ -99,6 +99,7 @@ export default (config) =>
                 notifyRoute: response.getNotifyRoute(),
                 callsEnabled: response.getCallsEnabled(),
                 callRingMax: response.getCallRingMax(),
+                presenceEnabled: response.getPresenceEnabled(),
                 message: response.getMessage()
               });
             } else {
