@@ -1725,5 +1725,310 @@ proto.yartu.YConferencePromiseClient.prototype.deleteTranscript =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetTranscriptDefaultsRequest,
+ *   !proto.yartu.GetTranscriptDefaultsResponse>}
+ */
+const methodDescriptor_YConference_getTranscriptDefaults = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/getTranscriptDefaults',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetTranscriptDefaultsRequest,
+  proto.yartu.GetTranscriptDefaultsResponse,
+  /**
+   * @param {!proto.yartu.GetTranscriptDefaultsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetTranscriptDefaultsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetTranscriptDefaultsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetTranscriptDefaultsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetTranscriptDefaultsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.getTranscriptDefaults =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/getTranscriptDefaults',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getTranscriptDefaults,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetTranscriptDefaultsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetTranscriptDefaultsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.getTranscriptDefaults =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/getTranscriptDefaults',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getTranscriptDefaults);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.SetTranscriptOptionsRequest,
+ *   !proto.yartu.SetTranscriptOptionsResponse>}
+ */
+const methodDescriptor_YConference_setTranscriptOptions = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/setTranscriptOptions',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.SetTranscriptOptionsRequest,
+  proto.yartu.SetTranscriptOptionsResponse,
+  /**
+   * @param {!proto.yartu.SetTranscriptOptionsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.SetTranscriptOptionsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.SetTranscriptOptionsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.SetTranscriptOptionsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.SetTranscriptOptionsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.setTranscriptOptions =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/setTranscriptOptions',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_setTranscriptOptions,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.SetTranscriptOptionsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.SetTranscriptOptionsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.setTranscriptOptions =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/setTranscriptOptions',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_setTranscriptOptions);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetMeetingTranscriptRequest,
+ *   !proto.yartu.GetMeetingTranscriptResponse>}
+ */
+const methodDescriptor_YConference_getMeetingTranscript = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/getMeetingTranscript',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetMeetingTranscriptRequest,
+  proto.yartu.GetMeetingTranscriptResponse,
+  /**
+   * @param {!proto.yartu.GetMeetingTranscriptRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetMeetingTranscriptResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetMeetingTranscriptRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetMeetingTranscriptResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetMeetingTranscriptResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.getMeetingTranscript =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/getMeetingTranscript',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getMeetingTranscript,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetMeetingTranscriptRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetMeetingTranscriptResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.getMeetingTranscript =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/getMeetingTranscript',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getMeetingTranscript);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetTranscriptAccessRequest,
+ *   !proto.yartu.GetTranscriptAccessResponse>}
+ */
+const methodDescriptor_YConference_getTranscriptAccess = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/getTranscriptAccess',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetTranscriptAccessRequest,
+  proto.yartu.GetTranscriptAccessResponse,
+  /**
+   * @param {!proto.yartu.GetTranscriptAccessRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetTranscriptAccessResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetTranscriptAccessRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetTranscriptAccessResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetTranscriptAccessResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.getTranscriptAccess =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/getTranscriptAccess',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getTranscriptAccess,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetTranscriptAccessRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetTranscriptAccessResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.getTranscriptAccess =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/getTranscriptAccess',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getTranscriptAccess);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.UpdateTranscriptAccessRequest,
+ *   !proto.yartu.UpdateTranscriptAccessResponse>}
+ */
+const methodDescriptor_YConference_updateTranscriptAccess = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/updateTranscriptAccess',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.UpdateTranscriptAccessRequest,
+  proto.yartu.UpdateTranscriptAccessResponse,
+  /**
+   * @param {!proto.yartu.UpdateTranscriptAccessRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.UpdateTranscriptAccessResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.UpdateTranscriptAccessRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.UpdateTranscriptAccessResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.UpdateTranscriptAccessResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.updateTranscriptAccess =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/updateTranscriptAccess',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_updateTranscriptAccess,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.UpdateTranscriptAccessRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.UpdateTranscriptAccessResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.updateTranscriptAccess =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/updateTranscriptAccess',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_updateTranscriptAccess);
+};
+
+
 module.exports = proto.yartu;
 

@@ -26,7 +26,12 @@ import {
   ListTranscriptsRequest,
   GetTranscriptRequest,
   DownloadTranscriptRequest,
-  DeleteTranscriptRequest
+  DeleteTranscriptRequest,
+  GetTranscriptDefaultsRequest,
+  SetTranscriptOptionsRequest,
+  GetMeetingTranscriptRequest,
+  GetTranscriptAccessRequest,
+  UpdateTranscriptAccessRequest
 } from './service-pb.cjs';
 
 import { Query } from '../utils/definitions_pb.cjs';
@@ -969,5 +974,68 @@ export default (config) =>
           }
         );
       });
+    }
+
+    unaryCall(method, request, map = (response) => ({})) {
+      return new Promise((resolve, reject) => {
+        this.client[method](request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              resolve({ code, message: response.getMessage(), ...map(response) });
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    }
+
+    getTranscriptDefaults() {
+      return this.unaryCall('getTranscriptDefaults', new GetTranscriptDefaultsRequest(), (r) => r.toObject());
+    }
+
+    setTranscriptOptions({ sessionUuid = '', callUuid = '', language = 'tr', autoLanguage = false, allowLateJoiners = true }) {
+      const request = new SetTranscriptOptionsRequest();
+      request.setSessionUuid(sessionUuid);
+      request.setCallUuid(callUuid);
+      request.setLanguage(language);
+      request.setAutoLanguage(autoLanguage);
+      request.setAllowLateJoiners(allowLateJoiners);
+      return this.unaryCall('setTranscriptOptions', request);
+    }
+
+    getMeetingTranscript({ sessionUuid = '', callUuid = '' }) {
+      const request = new GetMeetingTranscriptRequest();
+      request.setSessionUuid(sessionUuid);
+      request.setCallUuid(callUuid);
+      return this.unaryCall('getMeetingTranscript', request, (r) => ({
+        status: r.getStatus(),
+        transcriptUuid: r.getTranscriptUuid()
+      }));
+    }
+
+    getTranscriptAccess(transcriptUuid) {
+      const request = new GetTranscriptAccessRequest();
+      request.setUuid(transcriptUuid);
+      return this.unaryCall('getTranscriptAccess', request, (r) => ({
+        allowLateJoiners: r.getAllowLateJoiners(),
+        entries: r.getEntriesList().map((e) => e.toObject())
+      }));
+    }
+
+    updateTranscriptAccess({ uuid, allowLateJoiners, grantUsernames = [], revokeUsernames = [] }) {
+      const request = new UpdateTranscriptAccessRequest();
+      request.setUuid(uuid);
+      if (typeof allowLateJoiners === 'boolean') request.setAllowLateJoiners(allowLateJoiners);
+      request.setGrantUsernamesList(grantUsernames);
+      request.setRevokeUsernamesList(revokeUsernames);
+      return this.unaryCall('updateTranscriptAccess', request);
     }
   };

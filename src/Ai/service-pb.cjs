@@ -4040,7 +4040,8 @@ language: jspb.Message.getFieldWithDefault(msg, 2, ""),
 refresh: jspb.Message.getBooleanFieldWithDefault(msg, 3, false),
 repoId: jspb.Message.getFieldWithDefault(msg, 4, ""),
 parentPath: jspb.Message.getFieldWithDefault(msg, 5, ""),
-fileType: jspb.Message.getFieldWithDefault(msg, 6, "")
+fileType: jspb.Message.getFieldWithDefault(msg, 6, ""),
+note: jspb.Message.getFieldWithDefault(msg, 7, "")
   };
 
   if (includeInstance) {
@@ -4100,6 +4101,10 @@ proto.yartu.ReportTranscriptRequest.deserializeBinaryFromReader = function(msg, 
     case 6:
       var value = /** @type {string} */ (reader.readString());
       msg.setFileType(value);
+      break;
+    case 7:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setNote(value);
       break;
     default:
       reader.skipField();
@@ -4169,6 +4174,13 @@ proto.yartu.ReportTranscriptRequest.serializeBinaryToWriter = function(message, 
   if (f.length > 0) {
     writer.writeString(
       6,
+      f
+    );
+  }
+  f = message.getNote();
+  if (f.length > 0) {
+    writer.writeString(
+      7,
       f
     );
   }
@@ -4280,6 +4292,24 @@ proto.yartu.ReportTranscriptRequest.prototype.getFileType = function() {
  */
 proto.yartu.ReportTranscriptRequest.prototype.setFileType = function(value) {
   return jspb.Message.setProto3StringField(this, 6, value);
+};
+
+
+/**
+ * optional string note = 7;
+ * @return {string}
+ */
+proto.yartu.ReportTranscriptRequest.prototype.getNote = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 7, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yartu.ReportTranscriptRequest} returns this
+ */
+proto.yartu.ReportTranscriptRequest.prototype.setNote = function(value) {
+  return jspb.Message.setProto3StringField(this, 7, value);
 };
 
 

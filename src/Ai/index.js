@@ -346,7 +346,8 @@ export default (config) =>
       refresh = false,
       repoId = '',
       parentPath = '',
-      fileType = ''
+      fileType = '',
+      note = ''
     }) => {
       return new Promise((resolve, reject) => {
         const request = new ReportTranscriptRequest();
@@ -357,6 +358,7 @@ export default (config) =>
         request.setRepoId(repoId);
         request.setParentPath(parentPath);
         request.setFileType(fileType);
+        request.setNote(note);
 
         this.client.reportTranscript(request, this.metadata, (error, response) => {
           if (error) {
