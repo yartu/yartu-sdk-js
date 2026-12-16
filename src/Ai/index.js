@@ -340,13 +340,23 @@ export default (config) =>
       });
     };
 
-    reportTranscript = ({ transcriptUuid = '', language = '', refresh = false }) => {
+    reportTranscript = ({
+      transcriptUuid = '',
+      language = '',
+      refresh = false,
+      repoId = '',
+      parentPath = '',
+      fileType = ''
+    }) => {
       return new Promise((resolve, reject) => {
         const request = new ReportTranscriptRequest();
 
         request.setTranscriptUuid(transcriptUuid);
         request.setLanguage(language);
         request.setRefresh(refresh);
+        request.setRepoId(repoId);
+        request.setParentPath(parentPath);
+        request.setFileType(fileType);
 
         this.client.reportTranscript(request, this.metadata, (error, response) => {
           if (error) {
@@ -357,7 +367,8 @@ export default (config) =>
               resolve({
                 code,
                 message: response.getMessage(),
-                report: response.getReport()
+                report: response.getReport(),
+                fileName: response.getFileName()
               });
             } else {
               reject({
