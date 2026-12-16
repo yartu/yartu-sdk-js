@@ -10,6 +10,7 @@ import {
   //
   ReportCalendarRequest,
   ReportProjectRequest,
+  ReportTranscriptRequest,
   //
   DashboardSummaryRequest,
   //
@@ -318,6 +319,36 @@ export default (config) =>
         request.setInstruction(instruction);
 
         this.client.reportProject(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+            if (code == 0) {
+              resolve({
+                code,
+                message: response.getMessage(),
+                report: response.getReport()
+              });
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    };
+
+    reportTranscript = ({ transcriptUuid = '', language = '', refresh = false }) => {
+      return new Promise((resolve, reject) => {
+        const request = new ReportTranscriptRequest();
+
+        request.setTranscriptUuid(transcriptUuid);
+        request.setLanguage(language);
+        request.setRefresh(refresh);
+
+        this.client.reportTranscript(request, this.metadata, (error, response) => {
           if (error) {
             handleError(error, reject);
           } else {

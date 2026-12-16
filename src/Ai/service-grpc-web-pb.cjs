@@ -628,6 +628,67 @@ proto.yartu.YAiPromiseClient.prototype.reportProject =
 /**
  * @const
  * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.ReportTranscriptRequest,
+ *   !proto.yartu.ReportTranscriptResponse>}
+ */
+const methodDescriptor_YAi_reportTranscript = new grpc.web.MethodDescriptor(
+  '/yartu.YAi/reportTranscript',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.ReportTranscriptRequest,
+  proto.yartu.ReportTranscriptResponse,
+  /**
+   * @param {!proto.yartu.ReportTranscriptRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.ReportTranscriptResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.ReportTranscriptRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.ReportTranscriptResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.ReportTranscriptResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YAiClient.prototype.reportTranscript =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YAi/reportTranscript',
+      request,
+      metadata || {},
+      methodDescriptor_YAi_reportTranscript,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.ReportTranscriptRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.ReportTranscriptResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YAiPromiseClient.prototype.reportTranscript =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YAi/reportTranscript',
+      request,
+      metadata || {},
+      methodDescriptor_YAi_reportTranscript);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
  *   !proto.yartu.DashboardSummaryRequest,
  *   !proto.yartu.DashboardSummaryResponse>}
  */
