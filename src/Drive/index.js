@@ -1,6 +1,8 @@
 import {
   GetRecentRequest,
   GetQuotaRequest,
+  GetRepoQuotaRequest,
+  SetRepoQuotaRequest,
   // Repo
   ListRepoRequest,
   UpsertRepoRequest,
@@ -32,6 +34,7 @@ import {
   // Share
   ListShareRequest,
   ShareRequest,
+  UpdateShareRequest,
   UnshareRequest,
   DeleteShareRequest,
   SharedWithMeRequest,
@@ -136,6 +139,55 @@ export default (config) =>
 
             if (code == 0) {
               resolve(response.toObject());
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    };
+
+    getRepoQuota = (repoId) => {
+      return new Promise((resolve, reject) => {
+        const request = new GetRepoQuotaRequest();
+        request.setRepoId(repoId);
+
+        this.client.getRepoQuota(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              resolve(response.toObject());
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    };
+
+    setRepoQuota = (repoId, quota) => {
+      return new Promise((resolve, reject) => {
+        const request = new SetRepoQuotaRequest();
+        request.setRepoId(repoId);
+        request.setQuota(quota);
+
+        this.client.setRepoQuota(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              resolve({ code: 0 });
             } else {
               reject({
                 code: code,
@@ -1063,6 +1115,78 @@ export default (config) =>
         request.setShareList(sharedList);
 
         this.client.share(request, this.metadata, (error, response) => {
+          if (error) {
+            handleError(error, reject);
+          } else {
+            const code = response.getCode();
+
+            if (code == 0) {
+              resolve({
+                code: 0,
+                success: response
+                  .getSuccessList()
+                  .map((data) => data.toObject()),
+                failed: response.getFailedList().map((data) => data.toObject()),
+                message: response.getMessage()
+              });
+            } else {
+              reject({
+                code: code,
+                message: response.getMessage()
+              });
+            }
+          }
+        });
+      });
+    };
+
+    updateShare = (repoId, path, shareList) => {
+      return new Promise((resolve, reject) => {
+        const request = new UpdateShareRequest();
+        request.setRepoId(repoId);
+        request.setPath(path);
+
+        const sharedList = [];
+        for (const s of shareList) {
+          const shared = new Shared();
+          shared.setId(s.shared_id);
+
+          if (typeof s.permission === 'string') {
+            shared.setPermission(s.permission);
+          } else {
+            shared.setPermission('custom');
+            Object.keys(s.permission).forEach((k) => {
+              shared.getCustomPermissionMap().set(k, s.permission[k]);
+            });
+          }
+
+          if (s?.isYartuUser) {
+            const userBasic = new UserBasic();
+            userBasic.setId(s.id);
+            userBasic.setUsername(s.email);
+            userBasic.setName(s.name);
+            userBasic.setSurname(s.surname);
+
+            shared.setUser(userBasic);
+          } else if (s?.isGroup) {
+            const groupBasic = new GroupBasic();
+            groupBasic.setId(s.id);
+            groupBasic.setName(s.name);
+            groupBasic.setEmailAlias(s.email);
+
+            shared.setGroup(groupBasic);
+          } else {
+            console.log(
+              '@yartu/sdk/Drive share method not supports external users and Realm share features for now!'
+            );
+          }
+
+          sharedList.push(shared);
+        }
+
+        request.setShareList(sharedList);
+
+        this.client.updateShare(request, this.metadata, (error, response) => {
           if (error) {
             handleError(error, reject);
           } else {

@@ -201,6 +201,128 @@ proto.yartu.YDrivePromiseClient.prototype.getQuota =
 /**
  * @const
  * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetRepoQuotaRequest,
+ *   !proto.yartu.GetRepoQuotaResponse>}
+ */
+const methodDescriptor_YDrive_getRepoQuota = new grpc.web.MethodDescriptor(
+  '/yartu.YDrive/getRepoQuota',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetRepoQuotaRequest,
+  proto.yartu.GetRepoQuotaResponse,
+  /**
+   * @param {!proto.yartu.GetRepoQuotaRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetRepoQuotaResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetRepoQuotaRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetRepoQuotaResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetRepoQuotaResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YDriveClient.prototype.getRepoQuota =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YDrive/getRepoQuota',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_getRepoQuota,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetRepoQuotaRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetRepoQuotaResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YDrivePromiseClient.prototype.getRepoQuota =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YDrive/getRepoQuota',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_getRepoQuota);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.SetRepoQuotaRequest,
+ *   !proto.yartu.SetRepoQuotaResponse>}
+ */
+const methodDescriptor_YDrive_setRepoQuota = new grpc.web.MethodDescriptor(
+  '/yartu.YDrive/setRepoQuota',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.SetRepoQuotaRequest,
+  proto.yartu.SetRepoQuotaResponse,
+  /**
+   * @param {!proto.yartu.SetRepoQuotaRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.SetRepoQuotaResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.SetRepoQuotaRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.SetRepoQuotaResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.SetRepoQuotaResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YDriveClient.prototype.setRepoQuota =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YDrive/setRepoQuota',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_setRepoQuota,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.SetRepoQuotaRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.SetRepoQuotaResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YDrivePromiseClient.prototype.setRepoQuota =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YDrive/setRepoQuota',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_setRepoQuota);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
  *   !proto.yartu.GetRepoRequest,
  *   !proto.yartu.GetRepoResponse>}
  */
@@ -1964,6 +2086,67 @@ proto.yartu.YDrivePromiseClient.prototype.share =
       request,
       metadata || {},
       methodDescriptor_YDrive_share);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.UpdateShareRequest,
+ *   !proto.yartu.UpdateShareResponse>}
+ */
+const methodDescriptor_YDrive_updateShare = new grpc.web.MethodDescriptor(
+  '/yartu.YDrive/updateShare',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.UpdateShareRequest,
+  proto.yartu.UpdateShareResponse,
+  /**
+   * @param {!proto.yartu.UpdateShareRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.UpdateShareResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.UpdateShareRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.UpdateShareResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.UpdateShareResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YDriveClient.prototype.updateShare =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YDrive/updateShare',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_updateShare,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.UpdateShareRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.UpdateShareResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YDrivePromiseClient.prototype.updateShare =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YDrive/updateShare',
+      request,
+      metadata || {},
+      methodDescriptor_YDrive_updateShare);
 };
 
 
