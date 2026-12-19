@@ -31,7 +31,8 @@ import {
   SetTranscriptOptionsRequest,
   GetMeetingTranscriptRequest,
   GetTranscriptAccessRequest,
-  UpdateTranscriptAccessRequest
+  UpdateTranscriptAccessRequest,
+  GetLiveCaptionTokenRequest
 } from './service-pb.cjs';
 
 import { Query } from '../utils/definitions_pb.cjs';
@@ -1019,6 +1020,12 @@ export default (config) =>
         status: r.getStatus(),
         transcriptUuid: r.getTranscriptUuid()
       }));
+    }
+
+    getLiveCaptionToken(room) {
+      const request = new GetLiveCaptionTokenRequest();
+      request.setRoom(room);
+      return this.unaryCall('getLiveCaptionToken', request, (r) => ({ token: r.getToken(), expiresAt: r.getExpiresAt() }));
     }
 
     getTranscriptAccess(transcriptUuid) {

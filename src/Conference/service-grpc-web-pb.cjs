@@ -2030,5 +2030,66 @@ proto.yartu.YConferencePromiseClient.prototype.updateTranscriptAccess =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetLiveCaptionTokenRequest,
+ *   !proto.yartu.GetLiveCaptionTokenResponse>}
+ */
+const methodDescriptor_YConference_getLiveCaptionToken = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/getLiveCaptionToken',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetLiveCaptionTokenRequest,
+  proto.yartu.GetLiveCaptionTokenResponse,
+  /**
+   * @param {!proto.yartu.GetLiveCaptionTokenRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetLiveCaptionTokenResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetLiveCaptionTokenRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetLiveCaptionTokenResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetLiveCaptionTokenResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.getLiveCaptionToken =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/getLiveCaptionToken',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getLiveCaptionToken,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetLiveCaptionTokenRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetLiveCaptionTokenResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.getLiveCaptionToken =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/getLiveCaptionToken',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getLiveCaptionToken);
+};
+
+
 module.exports = proto.yartu;
 
