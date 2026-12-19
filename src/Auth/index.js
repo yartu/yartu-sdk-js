@@ -309,9 +309,14 @@ export default (config) =>
           window.localStorage.setItem('yartu-token', token);
           this.yartuSdk.refreshUser();
 
-          this.checkUserToken(token)
-            .then((session) => resolve({ ...session, clientToken }))
-            .catch(reject);
+          (async () => {
+            try {
+              const session = await this.checkUserToken(token);
+              resolve({ ...session, clientToken });
+            } catch (error) {
+              reject(error);
+            }
+          })();
         });
       });
     };
@@ -520,7 +525,7 @@ export default (config) =>
           } else {
             const code = response.getCode();
             if (code === 0) {
-              resolve({ code, grants: response.getDataList().map(toGrant) });
+              resolve({ code, grants: response.getDataList().map((grant) => toGrant(grant)) });
             } else {
               reject({ code, message: response.getMessage() });
             }

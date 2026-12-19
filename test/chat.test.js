@@ -49,7 +49,7 @@ const response = (code = 0) => ({
   getState: () => 'ringing',
   getNotificationType: () => 'ring',
   getMerged: () => false,
-  getLifetimeMs: () => 30000,
+  getLifetimeMs: () => 30_000,
   getServerNowMs: () => 1000,
   getEndReason: () => 'hangup',
   getJoin: () => join(),
@@ -320,7 +320,7 @@ test('startChatCall sends request fields and resolves', async () => {
     state: 'ringing',
     notificationType: 'ring',
     merged: false,
-    lifetimeMs: 30000,
+    lifetimeMs: 30_000,
     serverNowMs: 1000
   });
 });

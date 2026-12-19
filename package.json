@@ -61,8 +61,8 @@
     "lint": "npm run lint:js && npm run lint:md",
     "lint:js": "eslint .",
     "lint:md": "remark . -qfo",
-    "pretest": "npm run lint",
-    "test": "cross-env NODE_ENV=test jest",
+    "pretest": "npm run lint:js",
+    "test": "cross-env NODE_ENV=test NODE_OPTIONS=--experimental-vm-modules jest",
     "test-coverage": "cross-env NODE_ENV=test nyc npm run test",
     "serve": "vite preview"
   },

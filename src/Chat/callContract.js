@@ -32,7 +32,9 @@ export const CALL_HANGUP_REASONS = Object.freeze({
   CANCELLED: 'cancelled',
   TIMEOUT: 'timeout',
   FAILED: 'failed',
-  GLARE: 'glare'
+  GLARE: 'glare',
+  DECLINED: 'declined',
+  BUSY: 'busy'
 });
 
 export const CALL_PUSH_PHASES = Object.freeze({ INVITE: 'invite', CANCEL: 'cancel' });

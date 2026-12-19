@@ -21,6 +21,7 @@ import {
 
 import { YChatClient } from './service-grpc-web-pb.cjs';
 import { handleError, getDeviceId } from '../utils/helper';
+import { CALL_ERRORS } from './callContract';
 
 const parseJoin = (join) => {
   if (!join) return null;
@@ -28,7 +29,7 @@ const parseJoin = (join) => {
   try {
     const parsed = JSON.parse(join.getConfigOverrides() || '{}');
     if (parsed && typeof parsed === 'object') configOverrides = parsed;
-  } catch (e) {
+  } catch {
     configOverrides = {};
   }
   return {
@@ -369,7 +370,7 @@ export default (config) =>
           serverNowMs: r.getServerNowMs()
         }),
         (r, failure) => {
-          if (failure.message === 'callee_busy') failure.callId = r.getCallId();
+          if (failure.message === CALL_ERRORS.CALLEE_BUSY) failure.callId = r.getCallId();
         }
       );
     }
