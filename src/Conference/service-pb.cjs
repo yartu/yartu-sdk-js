@@ -17899,7 +17899,8 @@ proto.yartu.RequestJoinRequest.toObject = function(includeInstance, msg) {
   var f, obj = {
     uuid: jspb.Message.getFieldWithDefault(msg, 1, ""),
     password: jspb.Message.getFieldWithDefault(msg, 2, ""),
-    guestName: jspb.Message.getFieldWithDefault(msg, 3, "")
+    guestName: jspb.Message.getFieldWithDefault(msg, 3, ""),
+    guestToken: jspb.Message.getFieldWithDefault(msg, 4, "")
   };
 
   if (includeInstance) {
@@ -17948,6 +17949,10 @@ proto.yartu.RequestJoinRequest.deserializeBinaryFromReader = function(msg, reade
       var value = /** @type {string} */ (reader.readString());
       msg.setGuestName(value);
       break;
+    case 4:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setGuestToken(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -17995,6 +18000,13 @@ proto.yartu.RequestJoinRequest.serializeBinaryToWriter = function(message, write
   if (f.length > 0) {
     writer.writeString(
       3,
+      f
+    );
+  }
+  f = message.getGuestToken();
+  if (f.length > 0) {
+    writer.writeString(
+      4,
       f
     );
   }
@@ -18055,6 +18067,24 @@ proto.yartu.RequestJoinRequest.prototype.setGuestName = function(value) {
 };
 
 
+/**
+ * optional string guest_token = 4;
+ * @return {string}
+ */
+proto.yartu.RequestJoinRequest.prototype.getGuestToken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 4, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yartu.RequestJoinRequest} returns this
+ */
+proto.yartu.RequestJoinRequest.prototype.setGuestToken = function(value) {
+  return jspb.Message.setProto3StringField(this, 4, value);
+};
+
+
 
 
 
@@ -18091,7 +18121,8 @@ proto.yartu.RequestJoinResponse.toObject = function(includeInstance, msg) {
     message: jspb.Message.getFieldWithDefault(msg, 2, ""),
     requestUuid: jspb.Message.getFieldWithDefault(msg, 3, ""),
     status: jspb.Message.getFieldWithDefault(msg, 4, ""),
-    expiresIn: jspb.Message.getFieldWithDefault(msg, 5, 0)
+    expiresIn: jspb.Message.getFieldWithDefault(msg, 5, 0),
+    guestToken: jspb.Message.getFieldWithDefault(msg, 6, "")
   };
 
   if (includeInstance) {
@@ -18147,6 +18178,10 @@ proto.yartu.RequestJoinResponse.deserializeBinaryFromReader = function(msg, read
     case 5:
       var value = /** @type {number} */ (reader.readInt64());
       msg.setExpiresIn(value);
+      break;
+    case 6:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setGuestToken(value);
       break;
     default:
       reader.skipField();
@@ -18209,6 +18244,13 @@ proto.yartu.RequestJoinResponse.serializeBinaryToWriter = function(message, writ
   if (f !== 0) {
     writer.writeInt64(
       5,
+      f
+    );
+  }
+  f = message.getGuestToken();
+  if (f.length > 0) {
+    writer.writeString(
+      6,
       f
     );
   }
@@ -18302,6 +18344,24 @@ proto.yartu.RequestJoinResponse.prototype.getExpiresIn = function() {
  */
 proto.yartu.RequestJoinResponse.prototype.setExpiresIn = function(value) {
   return jspb.Message.setProto3IntField(this, 5, value);
+};
+
+
+/**
+ * optional string guest_token = 6;
+ * @return {string}
+ */
+proto.yartu.RequestJoinResponse.prototype.getGuestToken = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 6, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yartu.RequestJoinResponse} returns this
+ */
+proto.yartu.RequestJoinResponse.prototype.setGuestToken = function(value) {
+  return jspb.Message.setProto3StringField(this, 6, value);
 };
 
 

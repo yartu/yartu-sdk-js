@@ -1052,15 +1052,17 @@ export default (config) =>
       return this.unaryCall('updateTranscriptAccess', request);
     }
 
-    requestJoin(conferenceUuid, { password = '', guestName = '' } = {}) {
+    requestJoin(conferenceUuid, { password = '', guestName = '', guestToken = '' } = {}) {
       const request = new RequestJoinRequest();
       request.setUuid(conferenceUuid);
       request.setPassword(password);
       request.setGuestName(guestName);
+      request.setGuestToken(guestToken);
       return this.unaryCall('requestJoin', request, (r) => ({
         requestUuid: r.getRequestUuid(),
         status: r.getStatus(),
-        expiresIn: r.getExpiresIn()
+        expiresIn: r.getExpiresIn(),
+        guestToken: r.getGuestToken()
       }));
     }
 
