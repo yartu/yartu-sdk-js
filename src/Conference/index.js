@@ -32,7 +32,12 @@ import {
   GetMeetingTranscriptRequest,
   GetTranscriptAccessRequest,
   UpdateTranscriptAccessRequest,
-  GetLiveCaptionTokenRequest
+  GetLiveCaptionTokenRequest,
+  RequestJoinRequest,
+  GetJoinStatusRequest,
+  CancelJoinRequest,
+  ListJoinRequestsRequest,
+  AnswerJoinRequestRequest
 } from './service-pb.cjs';
 
 import { Query } from '../utils/definitions_pb.cjs';
@@ -544,11 +549,12 @@ export default (config) =>
       });
     }
 
-    getPublicConference(conferenceUuid, name) {
+    getPublicConference(conferenceUuid, name, requestUuid = '') {
       return new Promise((resolve, reject) => {
         const request = new GetPublicConferenceRequest();
         request.setUuid(conferenceUuid);
         request.setName(name);
+        request.setRequestUuid(requestUuid);
 
         this.client.getPublicConference(
           request,
@@ -1044,5 +1050,42 @@ export default (config) =>
       request.setGrantUsernamesList(grantUsernames);
       request.setRevokeUsernamesList(revokeUsernames);
       return this.unaryCall('updateTranscriptAccess', request);
+    }
+
+    requestJoin(conferenceUuid, { password = '', guestName = '' } = {}) {
+      const request = new RequestJoinRequest();
+      request.setUuid(conferenceUuid);
+      request.setPassword(password);
+      request.setGuestName(guestName);
+      return this.unaryCall('requestJoin', request, (r) => ({
+        requestUuid: r.getRequestUuid(),
+        status: r.getStatus(),
+        expiresIn: r.getExpiresIn()
+      }));
+    }
+
+    getJoinStatus(requestUuid) {
+      const request = new GetJoinStatusRequest();
+      request.setRequestUuid(requestUuid);
+      return this.unaryCall('getJoinStatus', request, (r) => ({ status: r.getStatus(), key: r.getKey() }));
+    }
+
+    cancelJoin(requestUuid) {
+      const request = new CancelJoinRequest();
+      request.setRequestUuid(requestUuid);
+      return this.unaryCall('cancelJoin', request);
+    }
+
+    listJoinRequests(conferenceUuid) {
+      const request = new ListJoinRequestsRequest();
+      request.setUuid(conferenceUuid);
+      return this.unaryCall('listJoinRequests', request, (r) => ({ requests: r.getRequestsList().map((i) => i.toObject()) }));
+    }
+
+    answerJoinRequest(requestUuid, accept) {
+      const request = new AnswerJoinRequestRequest();
+      request.setRequestUuid(requestUuid);
+      request.setAccept(accept);
+      return this.unaryCall('answerJoinRequest', request);
     }
   };

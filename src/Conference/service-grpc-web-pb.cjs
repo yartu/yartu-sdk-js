@@ -2091,5 +2091,310 @@ proto.yartu.YConferencePromiseClient.prototype.getLiveCaptionToken =
 };
 
 
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.RequestJoinRequest,
+ *   !proto.yartu.RequestJoinResponse>}
+ */
+const methodDescriptor_YConference_requestJoin = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/requestJoin',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.RequestJoinRequest,
+  proto.yartu.RequestJoinResponse,
+  /**
+   * @param {!proto.yartu.RequestJoinRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.RequestJoinResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.RequestJoinRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.RequestJoinResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.RequestJoinResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.requestJoin =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/requestJoin',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_requestJoin,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.RequestJoinRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.RequestJoinResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.requestJoin =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/requestJoin',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_requestJoin);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.GetJoinStatusRequest,
+ *   !proto.yartu.GetJoinStatusResponse>}
+ */
+const methodDescriptor_YConference_getJoinStatus = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/getJoinStatus',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.GetJoinStatusRequest,
+  proto.yartu.GetJoinStatusResponse,
+  /**
+   * @param {!proto.yartu.GetJoinStatusRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.GetJoinStatusResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.GetJoinStatusRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.GetJoinStatusResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.GetJoinStatusResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.getJoinStatus =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/getJoinStatus',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getJoinStatus,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.GetJoinStatusRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.GetJoinStatusResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.getJoinStatus =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/getJoinStatus',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_getJoinStatus);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.CancelJoinRequest,
+ *   !proto.yartu.CancelJoinResponse>}
+ */
+const methodDescriptor_YConference_cancelJoin = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/cancelJoin',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.CancelJoinRequest,
+  proto.yartu.CancelJoinResponse,
+  /**
+   * @param {!proto.yartu.CancelJoinRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.CancelJoinResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.CancelJoinRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.CancelJoinResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.CancelJoinResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.cancelJoin =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/cancelJoin',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_cancelJoin,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.CancelJoinRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.CancelJoinResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.cancelJoin =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/cancelJoin',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_cancelJoin);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.ListJoinRequestsRequest,
+ *   !proto.yartu.ListJoinRequestsResponse>}
+ */
+const methodDescriptor_YConference_listJoinRequests = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/listJoinRequests',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.ListJoinRequestsRequest,
+  proto.yartu.ListJoinRequestsResponse,
+  /**
+   * @param {!proto.yartu.ListJoinRequestsRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.ListJoinRequestsResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.ListJoinRequestsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.ListJoinRequestsResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.ListJoinRequestsResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.listJoinRequests =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/listJoinRequests',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_listJoinRequests,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.ListJoinRequestsRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.ListJoinRequestsResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.listJoinRequests =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/listJoinRequests',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_listJoinRequests);
+};
+
+
+/**
+ * @const
+ * @type {!grpc.web.MethodDescriptor<
+ *   !proto.yartu.AnswerJoinRequestRequest,
+ *   !proto.yartu.AnswerJoinRequestResponse>}
+ */
+const methodDescriptor_YConference_answerJoinRequest = new grpc.web.MethodDescriptor(
+  '/yartu.YConference/answerJoinRequest',
+  grpc.web.MethodType.UNARY,
+  proto.yartu.AnswerJoinRequestRequest,
+  proto.yartu.AnswerJoinRequestResponse,
+  /**
+   * @param {!proto.yartu.AnswerJoinRequestRequest} request
+   * @return {!Uint8Array}
+   */
+  function(request) {
+    return request.serializeBinary();
+  },
+  proto.yartu.AnswerJoinRequestResponse.deserializeBinary
+);
+
+
+/**
+ * @param {!proto.yartu.AnswerJoinRequestRequest} request The
+ *     request proto
+ * @param {?Object<string, string>} metadata User defined
+ *     call metadata
+ * @param {function(?grpc.web.RpcError, ?proto.yartu.AnswerJoinRequestResponse)}
+ *     callback The callback function(error, response)
+ * @return {!grpc.web.ClientReadableStream<!proto.yartu.AnswerJoinRequestResponse>|undefined}
+ *     The XHR Node Readable Stream
+ */
+proto.yartu.YConferenceClient.prototype.answerJoinRequest =
+    function(request, metadata, callback) {
+  return this.client_.rpcCall(this.hostname_ +
+      '/yartu.YConference/answerJoinRequest',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_answerJoinRequest,
+      callback);
+};
+
+
+/**
+ * @param {!proto.yartu.AnswerJoinRequestRequest} request The
+ *     request proto
+ * @param {?Object<string, string>=} metadata User defined
+ *     call metadata
+ * @return {!Promise<!proto.yartu.AnswerJoinRequestResponse>}
+ *     Promise that resolves to the response
+ */
+proto.yartu.YConferencePromiseClient.prototype.answerJoinRequest =
+    function(request, metadata) {
+  return this.client_.unaryCall(this.hostname_ +
+      '/yartu.YConference/answerJoinRequest',
+      request,
+      metadata || {},
+      methodDescriptor_YConference_answerJoinRequest);
+};
+
+
 module.exports = proto.yartu;
 
