@@ -45,12 +45,14 @@ test('getTranscript sets uuid and returns speakers and segments', async () => {
   res.addSpeakers(sp);
   const sg = new TranscriptSegmentInfo();
   sg.setText('x');
+  sg.setLanguage('en');
   res.addSegments(sg);
   const c = make('getTranscript', res);
   const out = await c.getTranscript('t1');
   expect(c.client.getTranscript.mock.calls[0][0].getUuid()).toBe('t1');
   expect(out.speakers[0].key).toBe('k');
   expect(out.segments[0].text).toBe('x');
+  expect(out.segments[0].language).toBe('en');
 });
 
 test('downloadTranscript sends format and returns content', async () => {

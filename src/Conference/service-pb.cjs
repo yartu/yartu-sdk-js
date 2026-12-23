@@ -13086,7 +13086,8 @@ proto.yartu.TranscriptSegmentInfo.toObject = function(includeInstance, msg) {
     startMs: jspb.Message.getFieldWithDefault(msg, 1, 0),
     endMs: jspb.Message.getFieldWithDefault(msg, 2, 0),
     speakerKey: jspb.Message.getFieldWithDefault(msg, 3, ""),
-    text: jspb.Message.getFieldWithDefault(msg, 4, "")
+    text: jspb.Message.getFieldWithDefault(msg, 4, ""),
+    language: jspb.Message.getFieldWithDefault(msg, 5, "")
   };
 
   if (includeInstance) {
@@ -13138,6 +13139,10 @@ proto.yartu.TranscriptSegmentInfo.deserializeBinaryFromReader = function(msg, re
     case 4:
       var value = /** @type {string} */ (reader.readString());
       msg.setText(value);
+      break;
+    case 5:
+      var value = /** @type {string} */ (reader.readString());
+      msg.setLanguage(value);
       break;
     default:
       reader.skipField();
@@ -13193,6 +13198,13 @@ proto.yartu.TranscriptSegmentInfo.serializeBinaryToWriter = function(message, wr
   if (f.length > 0) {
     writer.writeString(
       4,
+      f
+    );
+  }
+  f = message.getLanguage();
+  if (f.length > 0) {
+    writer.writeString(
+      5,
       f
     );
   }
@@ -13268,6 +13280,24 @@ proto.yartu.TranscriptSegmentInfo.prototype.getText = function() {
  */
 proto.yartu.TranscriptSegmentInfo.prototype.setText = function(value) {
   return jspb.Message.setProto3StringField(this, 4, value);
+};
+
+
+/**
+ * optional string language = 5;
+ * @return {string}
+ */
+proto.yartu.TranscriptSegmentInfo.prototype.getLanguage = function() {
+  return /** @type {string} */ (jspb.Message.getFieldWithDefault(this, 5, ""));
+};
+
+
+/**
+ * @param {string} value
+ * @return {!proto.yartu.TranscriptSegmentInfo} returns this
+ */
+proto.yartu.TranscriptSegmentInfo.prototype.setLanguage = function(value) {
+  return jspb.Message.setProto3StringField(this, 5, value);
 };
 
 
