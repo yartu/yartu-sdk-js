@@ -24,7 +24,7 @@ import { handleError, getDeviceId } from '../utils/helper';
 import { CALL_ERRORS } from './callContract';
 
 const parseJoin = (join) => {
-  if (!join) return null;
+  if (!join || Array.isArray(join)) return null;
   let configOverrides = {};
   try {
     const parsed = JSON.parse(join.getConfigOverrides() || '{}');

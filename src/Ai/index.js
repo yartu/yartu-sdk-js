@@ -348,7 +348,7 @@ export default (config) =>
       parentPath = '',
       fileType = '',
       note = ''
-    }) => {
+    } = {}) => {
       return new Promise((resolve, reject) => {
         const request = new ReportTranscriptRequest();
 

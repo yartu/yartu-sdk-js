@@ -97,3 +97,10 @@ test('getPushConfig resolves with public key only', async () => {
     message: 'SUCCESS'
   });
 });
+
+test('registerPushClient without arguments returns a promise', async () => {
+  const n = make('registerPushClient', response());
+  const p = n.registerPushClient();
+  expect(p).toBeInstanceOf(Promise);
+  await p;
+});

@@ -176,7 +176,7 @@ export default (config) =>
       deviceId,
       appId = 'io.yartu.suite',
       deviceFp = ''
-    }) {
+    } = {}) {
       return new Promise((resolve, reject) => {
         const request = new RegisterPushClientRequest();
         request.setKind(kind);

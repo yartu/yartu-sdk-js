@@ -1008,7 +1008,7 @@ export default (config) =>
       return this.unaryCall('getTranscriptDefaults', new GetTranscriptDefaultsRequest(), (r) => r.toObject());
     }
 
-    setTranscriptOptions({ sessionUuid = '', callUuid = '', language = 'tr', autoLanguage = false, allowLateJoiners = true }) {
+    setTranscriptOptions({ sessionUuid = '', callUuid = '', language = 'tr', autoLanguage = false, allowLateJoiners = true } = {}) {
       const request = new SetTranscriptOptionsRequest();
       request.setSessionUuid(sessionUuid);
       request.setCallUuid(callUuid);
@@ -1018,7 +1018,7 @@ export default (config) =>
       return this.unaryCall('setTranscriptOptions', request);
     }
 
-    getMeetingTranscript({ sessionUuid = '', callUuid = '' }) {
+    getMeetingTranscript({ sessionUuid = '', callUuid = '' } = {}) {
       const request = new GetMeetingTranscriptRequest();
       request.setSessionUuid(sessionUuid);
       request.setCallUuid(callUuid);

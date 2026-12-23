@@ -103,3 +103,17 @@ test('non-zero code rejects', async () => {
     message: 'nope'
   });
 });
+
+test('transcript methods without arguments return promises', async () => {
+  const c = make('setTranscriptOptions', { getCode: () => 0, getMessage: () => 'SUCCESS' });
+  c.client.getMeetingTranscript = jest.fn((req, md, cb) =>
+    cb(null, { getCode: () => 0, getMessage: () => 'SUCCESS', getStatus: () => 's', getTranscriptUuid: () => 'u' })
+  );
+  const set = c.setTranscriptOptions();
+  const get = c.getMeetingTranscript();
+  expect(set).toBeInstanceOf(Promise);
+  expect(get).toBeInstanceOf(Promise);
+  await set;
+  await get;
+  expect(c.client.setTranscriptOptions.mock.calls[0][0].getLanguage()).toBe('tr');
+});

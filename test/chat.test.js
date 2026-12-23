@@ -496,3 +496,9 @@ test('call methods never log the jwt', async () => {
     s.mockRestore();
   }
 });
+
+test('answerChatCall returns null join for array input', async () => {
+  const c = make('answerChatCall', { ...response(), getJoin: () => [] });
+  const res = await c.answerChatCall('call-1');
+  expect(res.join).toBeNull();
+});
